@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Understanding AI: From Simple Math to Smart Systems</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    color: #333;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 3rem;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  h1 {
+    font-size: 3rem;
+    color: white;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    animation: fadeInDown 1s ease-out;
+  }
+
+  .subtitle {
+    font-size: 1.3rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 2rem;
+  }
+
+  .progress-bar {
+    width: 100%;
+    height: 12px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4CAF50, #45a049);
+    border-radius: 6px;
+    transition: width 0.5s ease;
+    width: 0%;
+    position: relative;
+  }
+
+  .progress-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    animation: shimmer 2s infinite;
+  }
+
+  .content-area {
+    flex: 1;
+    background: white;
+    border-radius: 20px;
+    padding: 3rem;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+    margin-bottom: 2rem;
+    min-height: 500px;
+    animation: slideIn 0.6s ease-out;
+  }
+
+  .topic-title {
+    font-size: 2.5rem;
+    color: #1976d2;
+    margin-bottom: 2rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .topic-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, #1976d2, #42a5f5);
+    border-radius: 2px;
+  }
+
+  .navigation {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  button {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-family: inherit;
+    position: relative;
+    overflow: hidden;
+  }
+
+  button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s;
+  }
+
+  button:hover::before {
+    left: 100%;
+  }
+
+  .btn-primary {
+    background: linear-gradient(45deg, #1976d2, #42a5f5);
+    color: white;
+    box-shadow: 0 4px 15px rgba(25, 118, 210, 0.3);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(25, 118, 210, 0.4);
+  }
+
+  .btn-secondary {
+    background: linear-gradient(45deg, #666, #888);
+    color: white;
+    box-shadow: 0 4px 15px rgba(102, 102, 102, 0.3);
+  }
+
+  .btn-secondary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(102, 102, 102, 0.4);
+  }
+
+  .btn-quiz {
+    background: linear-gradient(45deg, #e91e63, #f06292);
+    color: white;
+    box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
+  }
+
+  .btn-quiz:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(233, 30, 99, 0.4);
+  }
+
+  button:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+
+  .insight-box {
+    background: linear-gradient(135deg, #ffeaa7, #fab1a0);
+    padding: 2rem;
+    border-radius: 20px;
+    margin: 2rem 0;
+    border-left: 6px solid #e17055;
+    font-size: 1.1rem;
+    color: #2d3436;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .insight-box::before {
+    content: '💡';
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: 2rem;
+    opacity: 0.7;
+  }
+
+  .insight-box h4 {
+    color: #d63031;
+    margin-bottom: 1rem;
+    font-size: 1.4rem;
+  }
+
+  .example-box {
+    background: linear-gradient(135deg, #a8e6cf, #88d8a3);
+    padding: 2rem;
+    border-radius: 20px;
+    margin: 2rem 0;
+    border-left: 6px solid #00b894;
+    font-size: 1.1rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .example-box::before {
+    content: '🎯';
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: 2rem;
+    opacity: 0.7;
+  }
+
+  .example-box h4 {
+    color: #00695c;
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+  }
+
+  .math-visual {
+    background: linear-gradient(135deg, #e1bee7, #ce93d8);
+    padding: 2rem;
+    border-radius: 20px;
+    margin: 2rem 0;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(156, 39, 176, 0.2);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .math-visual::before {
+    content: '🧮';
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: 2rem;
+    opacity: 0.7;
+  }
+
+  .math-visual h4 {
+    color: #6a1b9a;
+    margin-bottom: 1rem;
+    font-size: 1.4rem;
+  }
+
+  .diagram {
+    margin: 2rem 0;
+    text-align: center;
+    padding: 2rem;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    border-radius: 20px;
+    box-shadow: inset 0 2px 10px rgba(0,0,0,0.1);
+  }
+
+  .big-idea {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 2.5rem;
+    border-radius: 20px;
+    margin: 2rem 0;
+    text-align: center;
+    font-size: 1.3rem;
+    box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .big-idea::before {
+    content: '🚀';
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: 2rem;
+    opacity: 0.8;
+  }
+
+  .big-idea h3 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .interactive-demo {
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+    padding: 2rem;
+    border-radius: 20px;
+    margin: 2rem 0;
+    text-align: center;
+  }
+
+  .demo-controls {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin: 1rem 0;
+    flex-wrap: wrap;
+  }
+
+  .demo-slider {
+    appearance: none;
+    width: 200px;
+    height: 8px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.3);
+    outline: none;
+  }
+
+  .demo-slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #667eea;
+    cursor: pointer;
+  }
+
+  .quiz-question {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    margin: 2rem 0;
+    padding: 2rem;
+    border-radius: 20px;
+    color: white;
+    box-shadow: 0 8px 30px rgba(240, 147, 251, 0.3);
+  }
+
+  .quiz-question h3 {
+    margin-bottom: 1rem;
+    font-size: 1.4rem;
+  }
+
+  .quiz-question p {
+    margin-bottom: 1rem;
+    line-height: 1.6;
+    font-size: 1.1rem;
+  }
+
+  .answer {
+    margin-top: 1rem;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 1.5rem;
+    border-radius: 15px;
+    border-left: 4px solid #fff;
+    backdrop-filter: blur(10px);
+    display: none;
+    animation: slideDown 0.3s ease-out;
+    font-size: 1.1rem;
+  }
+
+  .answer.show {
+    display: block;
+  }
+
+  .btn-answer {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 2px solid white;
+    padding: 1rem 2rem;
+    border-radius: 25px;
+    margin-top: 1rem;
+    font-size: 1rem;
+  }
+
+  .btn-answer:hover {
+    background: white;
+    color: #f5576c;
+  }
+
+  .topic-indicator {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 2rem 0;
+  }
+
+  .indicator-dot {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+
+  .indicator-dot:hover {
+    transform: scale(1.1);
+  }
+
+  .indicator-dot.active {
+    background: white;
+    transform: scale(1.3);
+  }
+
+  .step-by-step {
+    counter-reset: step-counter;
+  }
+
+  .step {
+    counter-increment: step-counter;
+    background: linear-gradient(135deg, #74b9ff, #0984e3);
+    color: white;
+    padding: 1.5rem;
+    border-radius: 15px;
+    margin: 1rem 0;
+    position: relative;
+    padding-left: 4rem;
+    transition: transform 0.3s ease;
+  }
+
+  .step:hover {
+    transform: translateX(10px);
+  }
+
+  .step::before {
+    content: counter(step-counter);
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: white;
+    color: #0984e3;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.1rem;
+  }
+
+  svg {
+    max-width: 100%;
+    height: auto;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+  }
+
+  .tooltip {
+    position: relative;
+    cursor: help;
+  }
+
+  .tooltip::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.8);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+
+  .tooltip:hover::after {
+    opacity: 1;
+  }
+
+  @keyframes fadeInDown {
+    from {
+      opacity: 0;
+      transform: translateY(-30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateX(-30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  .pulse {
+    animation: pulse 2s infinite;
+  }
+
+  @media (max-width: 768px) {
+    .container {
+      padding: 1rem;
+    }
+    
+    h1 {
+      font-size: 2.5rem;
+    }
+    
+    .content-area {
+      padding: 2rem;
+    }
+    
+    .navigation {
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    button {
+      width: 100%;
+      max-width: 300px;
+    }
+
+    .demo-controls {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .demo-slider {
+      width: 100%;
+      max-width: 300px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>🤖 Understanding AI</h1>
+    <p class="subtitle">From Simple Math to Smart Systems - A Step-by-Step Guide</p>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </header>
+
+  <div class="content-area" id="content">
+    <!-- Content will be inserted here -->
+  </div>
+
+  <div class="topic-indicator" id="topicIndicator">
+    <!-- Dots will be inserted here -->
+  </div>
+
+  <nav class="navigation">
+    <button id="prevBtn" class="btn-secondary" disabled>← Previous</button>
+    <button id="nextBtn" class="btn-primary">Next →</button>
+    <button id="quizBtn" class="btn-quiz">🎯 Test Your Knowledge</button>
+  </nav>
+</div>
+
+<script>
+  const topics = [
+    {
+      id: 'intro',
+      title: '🚀 Welcome to AI Understanding!',
+      content: `
+        <div class="big-idea">
+          <h3>🎯 What We'll Discover Today!</h3>
+          <p>Ever wondered how computers became so smart? We'll uncover the journey from simple math concepts to AI systems that can chat, create art, and solve complex problems!</p>
+        </div>
+
+        <div class="insight-box">
+          <h4>🔍 The Amazing Truth</h4>
+          <p>The most advanced AI systems today are built on mathematical concepts that anyone can understand! It's like building a magnificent cathedral - it starts with simple stones, but the result is breathtaking.</p>
+        </div>
+
+        <div class="step-by-step">
+          <div class="step">
+            <strong>Linear Regression:</strong> Teaching computers to find patterns by drawing the best line through data points
+          </div>
+          <div class="step">
+            <strong>Logistic Regression:</strong> Helping computers make confident yes/no decisions using probability
+          </div>
+          <div class="step">
+            <strong>Neural Networks:</strong> Connecting simple decision-makers to create intelligent behavior
+          </div>
+          <div class="step">
+            <strong>Modern AI:</strong> How these foundations evolved into today's conversational AI and creative systems
+          </div>
+        </div>
+
+        <div class="example-box">
+          <h4>🎮 Think of Learning a Skill</h4>
+          <p>Remember learning to ride a bike? You started with training wheels (simple concepts), then learned balance (intermediate skills), and finally became confident enough to ride anywhere! AI development follows the same progression from simple to sophisticated.</p>
+        </div>
+
+        <div class="math-visual">
+          <h4>🧮 No Advanced Math Required!</h4>
+          <p>If you understand basic concepts like:</p>
+          <ul style="list-style: none; text-align: left; margin-top: 1rem;">
+            <li>📈 Drawing lines on graphs</li>
+            <li>🎯 Making decisions based on evidence</li>
+            <li>🔗 Connecting simple parts to make complex systems</li>
+          </ul>
+          <p style="margin-top: 1rem;">Then you're ready to understand AI!</p>
+        </div>
+      `
+    },
+    {
+      id: 'linear',
+      title: '📈 Linear Regression: Finding the Perfect Line',
+      content: `
+        <div class="example-box">
+          <h4>🎯 The Core Idea</h4>
+          <p>Imagine you're looking at a scatter plot of data points and want to draw the <strong>best possible line</strong> that represents the overall trend. That's exactly what linear regression does - it finds the line that best fits through your data!</p>
+        </div>
+
+        <div class="interactive-demo">
+          <h4>🎮 Interactive Demo</h4>
+          <p>Adjust the line steepness to see how it affects the fit:</p>
+          <div class="demo-controls">
+            <label>Line Steepness: </label>
+            <input type="range" class="demo-slider" id="slopeSlider" min="-2" max="2" step="0.1" value="0.5">
+            <span id="slopeValue">0.5</span>
+          </div>
+          <canvas id="linearCanvas" width="400" height="300" style="border: 2px solid #ddd; border-radius: 10px; background: white;"></canvas>
+        </div>
+
+        <div class="diagram">
+          <svg width="450" height="320" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#e74c3c;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#c0392b;stop-opacity:1" />
+              </linearGradient>
+            </defs>
+            
+            <!-- Grid lines -->
+            <g stroke="#f0f0f0" stroke-width="1">
+              <line x1="50" y1="50" x2="50" y2="270" />
+              <line x1="100" y1="50" x2="100" y2="270" />
+              <line x1="150" y1="50" x2="150" y2="270" />
+              <line x1="200" y1="50" x2="200" y2="270" />
+              <line x1="250" y1="50" x2="250" y2="270" />
+              <line x1="300" y1="50" x2="300" y2="270" />
+              <line x1="350" y1="50" x2="350" y2="270" />
+              <line x1="400" y1="50" x2="400" y2="270" />
+              
+              <line x1="50" y1="50" x2="400" y2="50" />
+              <line x1="50" y1="100" x2="400" y2="100" />
+              <line x1="50" y1="150" x2="400" y2="150" />
+              <line x1="50" y1="200" x2="400" y2="200" />
+              <line x1="50" y1="250" x2="400" y2="250" />
+              <line x1="50" y1="270" x2="400" y2="270" />
+            </g>
+            
+            <!-- Data points -->
+            <circle cx="80" cy="230" r="8" fill="#3498db" stroke="white" stroke-width="2" />
+            <circle cx="120" cy="210" r="8" fill="#3498db" stroke="white" stroke-width="2" />
+            <circle cx="160" cy="180" r="8" fill="#3498db" stroke="white" stroke-width="2" />
+            <circle cx="200" cy="160" r="8" fill="#3498db" stroke="white" stroke-width="2" />
+            <circle cx="240" cy="130" r="8" fill="#3498db" stroke="white" stroke-width="2" />
+            <circle cx="280" cy="110" r="8" fill="#3498db" stroke="white" stroke-width="2" />
+            <circle cx="320" cy="80" r="8" fill="#3498db" stroke="white" stroke-width="2" />
+            <circle cx="360" cy="70" r="8" fill="#3498db" stroke="white" stroke-width="2" />
+            
+            <!-- Best fit line -->
+            <line x1="70" y1="240" x2="370" y2="60" stroke="url(#lineGrad)" stroke-width="4" />
+            
+            <!-- Error lines (showing distance from points to line) -->
+            <g stroke="#95a5a6" stroke-width="2" stroke-dasharray="3,3" opacity="0.6">
+              <line x1="80" y1="230" x2="80" y2="220" />
+              <line x1="120" y1="210" x2="120" y2="200" />
+              <line x1="280" y1="110" x2="280" y2="120" />
+            </g>
+            
+            <!-- Labels -->
+            <text x="225" y="300" font-family="Arial" font-size="16" text-anchor="middle" font-weight="bold" fill="#2c3e50">Study Hours</text>
+            <text x="25" y="160" font-family="Arial" font-size="16" text-anchor="middle" font-weight="bold" fill="#2c3e50" transform="rotate(-90 25 160)">Test Score</text>
+            <text x="225" y="30" font-family="Arial" font-size="18" text-anchor="middle" font-weight="bold" fill="#e74c3c">Line of Best Fit</text>
+            
+            <!-- Annotations -->
+            <text x="90" y="245" font-family="Arial" font-size="12" fill="#7f8c8d">Error</text>
+            <text x="330" y="105" font-family="Arial" font-size="12" fill="#7f8c8d">Error</text>
+          </svg>
+        </div>
+
+        <div class="math-visual">
+          <h4>🧮 The Simple Formula</h4>
+          <p style="font-size: 1.8rem; margin: 1rem 0; color: #6a1b9a;"><strong>y = mx + b</strong></p>
+          <div style="text-align: left; display: inline-block;">
+            <p><strong>y</strong> = What we want to predict (test score)</p>
+            <p><strong>m</strong> = Slope - how steep the line is</p>
+            <p><strong>x</strong> = What we know (hours studied)</p>
+            <p><strong>b</strong> = Y-intercept - where line crosses y-axis</p>
+          </div>
+          <p style="margin-top: 1rem; font-style: italic;">This equation describes every straight line!</p>
+        </div>
+
+        <div class="insight-box">
+          <h4>🎪 Real-World Example</h4>
+          <p><strong>Scenario:</strong> A coffee shop notices that ice cream sales increase with temperature. Linear regression would find the best line showing this relationship!</p>
+          <p style="margin-top: 1rem;"><strong>But remember:</strong> Correlation doesn't mean causation. Hot weather causes both - people want cool treats AND they go swimming more! ☀️🍦🏊‍♀️</p>
+        </div>
+
+        <div class="example-box">
+          <h4>🤖 How the Computer Learns</h4>
+          <p>The computer tries thousands of different lines and measures how far each line is from all the data points. It then picks the line with the smallest total distance - that's the "best fit"!</p>
+          <p style="margin-top: 1rem;"><strong>Think of it like:</strong> Trying on different sized clothes until you find the perfect fit!</p>
+        </div>
+
+        <div class="big-idea">
+          <h3>🌟 Why This Matters</h3>
+          <p>Linear regression is the foundation of machine learning. It teaches computers to find patterns and make predictions. Every complex AI system builds on this simple concept!</p>
+        </div>
+      `
+    },
+    {
+      id: 'logistic',
+      title: '🤔 Logistic Regression: Smart Decision Making',
+      content: `
+        <div class="example-box">
+          <h4>🎯 Beyond Yes and No</h4>
+          <p>Sometimes we don't want to predict a number - we want to answer questions like "Will it rain?" or "Is this email spam?" Logistic regression helps computers make these yes/no decisions with confidence levels!</p>
+        </div>
+
+        <div class="diagram">
+          <svg width="500" height="350" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="sigmoidGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#e74c3c;stop-opacity:1" />
+                <stop offset="30%" style="stop-color:#f39c12;stop-opacity:1" />
+                <stop offset="70%" style="stop-color:#27ae60;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#2ecc71;stop-opacity:1" />
+              </linearGradient>
+            </defs>
+            
+            <!-- Background grid -->
+            <g stroke="#f8f9fa" stroke-width="1">
+              <line x1="50" y1="50" x2="50" y2="300" />
+              <line x1="450" y1="50" x2="450" y2="300" />
+              <line x1="50" y1="50" x2="450" y2="50" />
+              <line x1="50" y1="300" x2="450" y2="300" />
+              <line x1="50" y1="175" x2="450" y2="175" />
+            </g>
+            
+            <!-- S-curve (sigmoid) with animation path -->
+            <path d="M 70 280 C 120 280 150 250 200 175 C 250 100 300 70 430 70" 
+                  stroke="url(#sigmoidGrad)" stroke-width="6" fill="none" 
+                  stroke-linecap="round" />
+            
+            <!-- Data points - No (red) with labels -->
+            <g>
+              <circle cx="100" cy="260" r="10" fill="#e74c3c" stroke="white" stroke-width="3" />
+              <circle cx="130" cy="250" r="10" fill="#e74c3c" stroke="white" stroke-width="3" />
+              <circle cx="160" cy="240" r="10" fill="#e74c3c" stroke="white" stroke-width="3" />
+              <circle cx="180" cy="220" r="10" fill="#f39c12" stroke="white" stroke-width="3" />
+            </g>
+            
+            <!-- Data points - Yes (green) with labels -->
+            <g>
+              <circle cx="320" cy="130" r="10" fill="#27ae60" stroke="white" stroke-width="3" />
+              <circle cx="350" cy="100" r="10" fill="#27ae60" stroke="white" stroke-width="3" />
+              <circle cx="380" cy="85" r="10" fill="#2ecc71" stroke="white" stroke-width="3" />
+              <circle cx="410" cy="80" r="10" fill="#2ecc71" stroke="white" stroke-width="3" />
+            </g>
+            
+            <!-- Labels and annotations -->
+            <text x="90" y="280" font-family="Arial" font-size="14" font-weight="bold" fill="#e74c3c">LOW</text>
+            <text x="370" y="95" font-family="Arial" font-size="14" font-weight="bold" fill="#27ae60">HIGH</text>
+            <text x="250" y="30" font-family="Arial" font-size="20" text-anchor="middle" font-weight="bold" fill="#8e44ad">S-Shaped Decision Curve</text>
+            <text x="250" y="330" font-family="Arial" font-size="16" text-anchor="middle" font-weight="bold" fill="#2c3e50">Input Feature (e.g., Temperature)</text>
+            <text x="25" y="175" font-family="Arial" font-size="16" text-anchor="middle" font-weight="bold" fill="#2c3e50" transform="rotate(-90 25 175)">Probability</text>
+            
+            <!-- 50% decision line -->
+            <line x1="50" y1="175" x2="450" y2="175" stroke="#95a5a6" stroke-width="3" stroke-dasharray="8,4" />
+            <text x="460" y="180" font-family="Arial" font-size="14" fill="#95a5a6" font-weight="bold">50%</text>
+            
+            <!-- Probability labels -->
+            <text x="460" y="80" font-family="Arial" font-size="12" fill="#27ae60">~90%</text>
+            <text x="460" y="270" font-family="Arial" font-size="12" fill="#e74c3c">~10%</text>
+          </svg>
+        </div>
+
+        <div class="math-visual">
+          <h4>🌊 The Magic S-Curve</h4>
+          <p>Instead of a straight line that could go to infinity, we use an <strong>S-shaped curve (sigmoid function)</strong> that:</p>
+          <ul style="list-style: none; text-align: left; margin-top: 1rem;">
+            <li>🔴 Stays near 0% for "definitely no" answers</li>
+            <li>🟡 Smoothly transitions through 50% (uncertain)</li>
+            <li>🟢 Approaches 100% for "definitely yes" answers</li>
+          </ul>
+          <p style="margin-top: 1rem; font-style: italic;">This gives us confidence levels, not just yes/no!</p>
+        </div>
+
+        <div class="interactive-demo">
+          <h4>🎮 Decision Threshold Demo</h4>
+          <p>Move the slider to see how changing the decision threshold affects classifications:</p>
+          <div class="demo-controls">
+            <label>Decision Threshold: </label>
+            <input type="range" class="demo-slider" id="thresholdSlider" min="0.1" max="0.9" step="0.1" value="0.5">
+            <span id="thresholdValue">50%</span>
+          </div>
+          <div id="thresholdDemo" style="background: white; padding: 1rem; border-radius: 10px; margin-top: 1rem;">
+            <p><strong>Above <span id="thresholdDisplay">50%</span>:</strong> <span style="color: #27ae60;">✓ YES Decision</span></p>
+            <p><strong>Below <span id="thresholdDisplay2">50%</span>:</strong> <span style="color: #e74c3c;">✗ NO Decision</span></p>
+          </div>
+        </div>
+
+        <div class="insight-box">
+          <h4>🐱 Real-World Example: Image Recognition</h4>
+          <p><strong>Question:</strong> "Is this a cat in the photo?"</p>
+          <p><strong>Inputs:</strong> Ear shape, whiskers, eye shape, fur pattern...</p>
+          <p><strong>Process:</strong> Each feature gets weighted and combined</p>
+          <p><strong>Output:</strong></p>
+          <ul style="margin-top: 0.5rem;">
+            <li>85% confidence → "Yes, it's a cat!" 🐱</li>
+            <li>25% confidence → "No, probably a dog" 🐶</li>
+            <li>55% confidence → "Hmm, I'm not sure..." 🤔</li>
+          </ul>
+        </div>
+
+        <div class="step-by-step">
+          <div class="step">
+            <strong>Collect Evidence:</strong> Gather all relevant input features (ear pointiness, whiskers, etc.)
+          </div>
+          <div class="step">
+            <strong>Weight the Evidence:</strong> Some features are more important than others
+          </div>
+          <div class="step">
+            <strong>Calculate Score:</strong> Combine all weighted evidence into a single number
+          </div>
+          <div class="step">
+            <strong>Apply S-Curve:</strong> Convert the score into a probability between 0% and 100%
+          </div>
+          <div class="step">
+            <strong>Make Decision:</strong> If probability > threshold (usually 50%), answer is YES
+          </div>
+        </div>
+
+        <div class="example-box">
+          <h4>🧠 Why Humans Love This</h4>
+          <p>This mirrors how we naturally think! When deciding if it'll rain, we consider cloud cover (70% weight), humidity (60% weight), wind patterns (40% weight), then make a confident prediction: "85% chance of rain - better bring an umbrella!" ☔</p>
+        </div>
+
+        <div class="big-idea">
+          <h3>🌟 The Breakthrough Moment</h3>
+          <p>Logistic regression taught computers to express uncertainty and confidence - just like humans do. This was crucial for building trustworthy AI systems that can say "I'm not sure" when they shouldn't guess!</p>
+        </div>
+      `
+    },
+    {
+      id: 'neural-intro',
+      title: '🧠 Neural Networks: Connecting the Dots',
+      content: `
+        <div class="example-box">
+          <h4>🔗 The "Aha!" Moment</h4>
+          <p>Scientists realized: "What if we connect many logistic regression units together, like neurons in a brain?" This simple idea revolutionized artificial intelligence!</p>
+        </div>
+
+        <div class="diagram">
+          <svg width="550" height="400" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="inputGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#3498db;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#2980b9;stop-opacity:1" />
+              </linearGradient>
+              <linearGradient id="hiddenGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#e74c3c;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#c0392b;stop-opacity:1" />
+              </linearGradient>
+              <linearGradient id="outputGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#27ae60;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#229954;stop-opacity:1" />
+              </linearGradient>
+              <filter id="glow">
+                <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                <feMerge> 
+                  <feMergeNode in="coloredBlur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+            
+            <!-- Connection lines (draw first so they're behind neurons) -->
+            <g stroke="#bdc3c7" stroke-width="2" opacity="0.6">
+              <!-- Input to Hidden connections -->
+              <line x1="90" y1="120" x2="210" y2="100" />
+              <line x1="90" y1="120" x2="210" y2="160" />
+              <line x1="90" y1="120" x2="210" y2="220" />
+              <line x1="90" y1="120" x2="210" y2="280" />
+              
+              <line x1="90" y1="200" x2="210" y2="100" />
+              <line x1="90" y1="200" x2="210" y2="160" />
+              <line x1="90" y1="200" x2="210" y2="220" />
+              <line x1="90" y1="200" x2="210" y2="280" />
+              
+              <line x1="90" y1="280" x2="210" y2="100" />
+              <line x1="90" y1="280" x2="210" y2="160" />
+              <line x1="90" y1="280" x2="210" y2="220" />
+              <line x1="90" y1="280" x2="210" y2="280" />
+              
+              <!-- Hidden to Output connections -->
+              <line x1="240" y1="100" x2="360" y2="160" />
+              <line x1="240" y1="160" x2="360" y2="160" />
+              <line x1="240" y1="220" x2="360" y2="160" />
+              <line x1="240" y1="280" x2="360" y2="160" />
+              
+              <line x1="240" y1="100" x2="360" y2="240" />
+              <line x1="240" y1="160" x2="360" y2="240" />
+              <line x1="240" y1="220" x2="360" y2="240" />
+              <line x1="240" y1="280" x2="360" y2="240" />
+            </g>
+            
+            <!-- Input Layer Neurons -->
+            <circle cx="60" cy="120" r="30" fill="url(#inputGradient)" stroke="white" stroke-width="3" filter="url(#glow)" />
+            <circle cx="60" cy="200" r="30" fill="url(#inputGradient)" stroke="white" stroke-width="3" filter="url(#glow)" />
+            <circle cx="60" cy="280" r="30" fill="url(#inputGradient)" stroke="white" stroke-width="3" filter="url(#glow)" />
+            
+            <!-- Hidden Layer Neurons -->
+            <circle cx="240" cy="100" r="25" fill="url(#hiddenGradient)" stroke="white" stroke-width="3" filter="url(#glow)" />
+            <circle cx="240" cy="160" r="25" fill="url(#hiddenGradient)" stroke="white" stroke-width="3" filter="url(#glow)" />
+            <circle cx="240" cy="220" r="25" fill="url(#hiddenGradient)" stroke="white" stroke-width="3" filter="url(#glow)" />
+            <circle cx="240" cy="280" r="25" fill="url(#hiddenGradient)" stroke="white" stroke-width="3" filter="url(#glow)" />
+            
+            <!-- Output Layer Neurons -->
+            <circle cx="420" cy="160" r="30" fill="url(#outputGradient)" stroke="white" stroke-width="3" filter="url(#glow)" />
+            <circle cx="420" cy="240" r="30" fill="url(#outputGradient)" stroke="white" stroke-width="3" filter="url(#glow)" />
+            
+            <!-- Layer Labels -->
+            <text x="60" y="50" font-family="Arial" font-size="18" text-anchor="middle" font-weight="bold" fill="#2c3e50">Input Layer</text>
+            <text x="240" y="50" font-family="Arial" font-size="18" text-anchor="middle" font-weight="bold" fill="#2c3e50">Hidden Layer</text>
+            <text x="420" y="50" font-family="Arial" font-size="18" text-anchor="middle" font-weight="bold" fill="#2c3e50">Output Layer</text>
+            
+            <!-- Feature labels -->
+            <text x="60" y="127" font-family="Arial" font-size="12" fill="white" text-anchor="middle" font-weight="bold">👂</text>
+            <text x="60" y="207" font-family="Arial" font-size="12" fill="white" text-anchor="middle" font-weight="bold">👁️</text>
+            <text x="60" y="287" font-family="Arial" font-size="12" fill="white" text-anchor="middle" font-weight="bold">👃</text>
+            
+            <!-- Hidden neuron indicators -->
+            <text x="240" y="107" font-family="Arial" font-size="10" fill="white" text-anchor="middle" font-weight="bold">?1</text>
+            <text x="240" y="167" font-family="Arial" font-size="10" fill="white" text-anchor="middle" font-weight="bold">?2</text>
+            <text x="240" y="227" font-family="Arial" font-size="10" fill="white" text-anchor="middle" font-weight="bold">?3</text>
+            <text x="240" y="287" font-family="Arial" font-size="10" fill="white" text-anchor="middle" font-weight="bold">?4</text>
+            
+            <!-- Output labels -->
+            <text x="420" y="167" font-family="Arial" font-size="12" fill="white" text-anchor="middle" font-weight="bold">🐱</text>
+            <text x="420" y="247" font-family="Arial" font-size="12" fill="white" text-anchor="middle" font-weight="bold">🐶</text>
+            
+            <!-- Descriptions -->
+            <text x="60" y="340" font-family="Arial" font-size="12" text-anchor="middle" fill="#7f8c8d">Raw Features</text>
+            <text x="60" y="355" font-family="Arial" font-size="11" text-anchor="middle" fill="#7f8c8d">(ear shape, eye color, nose size)</text>
+            
+            <text x="240" y="340" font-family="Arial" font-size="12" text-anchor="middle" fill="#7f8c8d">Pattern Detectors</text>
+            <text x="240" y="355" font-family="Arial" font-size="11" text-anchor="middle" fill="#7f8c8d">(each finds different patterns)</text>
+            
+            <text x="420" y="300" font-family="Arial" font-size="12" text-anchor="middle" fill="#7f8c8d">Final Decision</text>
+            <text x="420" y="315" font-family="Arial" font-size="11" text-anchor="middle" fill="#7f8c8d">(cat vs dog)</text>
+          </svg>
+        </div>
+
+        <div class="math-visual">
+          <h4>🎭 The Hidden Layer Magic</h4>
+          <p>Each hidden neuron is like a specialized detective:</p>
+          <div style="text-align: left; display: inline-block; margin-top: 1rem;">
+            <p><strong>Neuron 1:</strong> "I detect pointy ears!" (85% confident)</p>
+            <p><strong>Neuron 2:</strong> "I see whiskers!" (92% confident)</p>
+            <p><strong>Neuron 3:</strong> "Eyes look feline!" (78% confident)</p>
+            <p><strong>Neuron 4:</strong> "Nose shape is cat-like!" (88% confident)</p>
+          </div>
+          <p style="margin-top: 1rem; color: #27ae60; font-weight: bold;">Final Vote: "Definitely a cat!" 🐱</p>
+        </div>
+
+        <div class="interactive-demo">
+          <h4>🎮 Neural Network Voting Demo</h4>
+          <p>See how hidden neurons vote together:</p>
+          <div id="votingDemo" style="background: white; padding: 2rem; border-radius: 15px; margin-top: 1rem;">
+            <div style="display: flex; justify-content: space-around; flex-wrap: wrap; gap: 1rem;">
+              <div style="text-align: center;">
+                <div style="width: 60px; height: 60px; background: #e74c3c; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; margin: 0 auto 0.5rem;">N1</div>
+                <p style="font-size: 0.9rem;">Pointy Ears<br/><span id="vote1" style="font-weight: bold; color: #e74c3c;">75%</span></p>
+              </div>
+              <div style="text-align: center;">
+                <div style="width: 60px; height: 60px; background: #f39c12; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; margin: 0 auto 0.5rem;">N2</div>
+                <p style="font-size: 0.9rem;">Whiskers<br/><span id="vote2" style="font-weight: bold; color: #f39c12;">82%</span></p>
+              </div>
+              <div style="text-align: center;">
+                <div style="width: 60px; height: 60px; background: #9b59b6; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; margin: 0 auto 0.5rem;">N3</div>
+                <p style="font-size: 0.9rem;">Eye Shape<br/><span id="vote3" style="font-weight: bold; color: #9b59b6;">68%</span></p>
+              </div>
+              <div style="text-align: center;">
+                <div style="width: 60px; height: 60px; background: #1abc9c; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; margin: 0 auto 0.5rem;">N4</div>
+                <p style="font-size: 0.9rem;">Fur Pattern<br/><span id="vote4" style="font-weight: bold; color: #1abc9c;">79%</span></p>
+              </div>
+            </div>
+            <div style="text-align: center; margin-top: 2rem; padding: 1rem; background: #27ae60; color: white; border-radius: 10px;">
+              <p style="font-size: 1.2rem; font-weight: bold;">Final Decision: <span id="finalVote">77% Cat!</span> 🐱</p>
+            </div>
+            <button onclick="randomizeVotes()" style="margin-top: 1rem; padding: 0.5rem 1rem; background: #3498db; color: white; border: none; border-radius: 8px; cursor: pointer;">🎲 New Example</button>
+          </div>
+        </div>
+
+        <div class="insight-box">
+          <h4>🧠 Just Like Your Brain!</h4>
+          <p>When you recognize a friend's face, different parts of your brain activate:</p>
+          <ul style="margin-top: 0.5rem;">
+            <li>Some neurons detect "eyes I've seen before"</li>
+            <li>Others recognize "that particular smile"</li>
+            <li>Others notice "familiar hair color"</li>
+            <li>Together they conclude "That's Sarah!" 👧</li>
+          </ul>
+          <p style="margin-top: 1rem;"><strong>Artificial neural networks work the same way!</strong></p>
+        </div>
+
+        <div class="step-by-step">
+          <div class="step">
+            <strong>Input Processing:</strong> Raw data enters through input neurons (like your senses)
+          </div>
+          <div class="step">
+            <strong>Feature Detection:</strong> Hidden neurons each look for specific patterns or features
+          </div>
+          <div class="step">
+            <strong>Weighted Voting:</strong> Each hidden neuron contributes its "opinion" with different importance
+          </div>
+          <div class="step">
+            <strong>Final Decision:</strong> Output neurons combine all votes to make the final classification
+          </div>
+        </div>
+
+        <div class="example-box">
+          <h4>🎪 The Beautiful Part</h4>
+          <p>Here's what's amazing: <strong>Nobody tells the hidden neurons what to look for!</strong> During training, they automatically learn to detect useful patterns - some might become "whisker detectors," others "tail-shape specialists," all on their own!</p>
+        </div>
+
+        <div class="big-idea">
+          <h3>🚀 The Birth of Intelligence</h3>
+          <p>By connecting simple logistic regression units together, we created something much smarter than the sum of its parts. This is where artificial intelligence truly began - with the power of collective decision-making!</p>
+        </div>
+      `
+    },
+    {
+      id: 'evolution',
+      title: '🌟 The Great AI Evolution!',
+      content: `
+        <div class="example-box">
+          <h4>🚀 From Basic to Brilliant</h4>
+          <p>Once researchers mastered basic neural networks, they kept innovating! Each breakthrough built on the previous ones, creating increasingly sophisticated AI systems. Let's trace this amazing journey!</p>
+        </div>
+
+        <div class="diagram">
+          <svg width="600" height="280" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="era1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#3498db;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#2980b9;stop-opacity:1" />
+              </linearGradient>
+              <linearGradient id="era2" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#e74c3c;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#c0392b;stop-opacity:1" />
+              </linearGradient>
+              <linearGradient id="era3" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#f39c12;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#e67e22;stop-opacity:1" />
+              </linearGradient>
+              <linearGradient id="era4" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#27ae60;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#229954;stop-opacity:1" />
+              </linearGradient>
+              <linearGradient id="era5" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#9b59b6;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#8e44ad;stop-opacity:1" />
+              </linearGradient>
+            </defs>
+            
+            <!-- Timeline base -->
+            <line x1="50" y1="240" x2="550" y2="240" stroke="#bdc3c7" stroke-width="4" />
+            
+            <!-- Era boxes with increasing height (showing progress) -->
+            <rect x="40" y="180" width="80" height="60" fill="url(#era1)" rx="15" />
+            <text x="80" y="200" font-family="Arial" font-size="12" fill="white" text-anchor="middle" font-weight="bold">Basic NN</text>
+            <text x="80" y="215" font-family="Arial" font-size="11" fill="white" text-anchor="middle">1980s-90s</text>
+            <text x="80" y="228" font-family="Arial" font-size="10" fill="white" text-anchor="middle">😺 vs 🐶</text>
+            
+            <rect x="140" y="160" width="80" height="80" fill="url(#era2)" rx="15" />
+            <text x="180" y="185" font-family="Arial" font-size="12" fill="white" text-anchor="middle" font-weight="bold">CNN</text>
+            <text x="180" y="200" font-family="Arial" font-size="11" fill="white" text-anchor="middle">1990s-2000s</text>
+            <text x="180" y="215" font-family="Arial" font-size="10" fill="white" text-anchor="middle">🖼️ Image</text>
+            <text x="180" y="228" font-family="Arial" font-size="10" fill="white" text-anchor="middle">Recognition</text>
+            
+            <rect x="240" y="140" width="80" height="100" fill="url(#era3)" rx="15" />
+            <text x="280" y="170" font-family="Arial" font-size="12" fill="white" text-anchor="middle" font-weight="bold">RNN/LSTM</text>
+            <text x="280" y="185" font-family="Arial" font-size="11" fill="white" text-anchor="middle">2000s-2010s</text>
+            <text x="280" y="200" font-family="Arial" font-size="10" fill="white" text-anchor="middle">📝 Text &</text>
+            <text x="280" y="213" font-family="Arial" font-size="10" fill="white" text-anchor="middle">Sequences</text>
+            <text x="280" y="226" font-family="Arial" font-size="10" fill="white" text-anchor="middle">Memory!</text>
+            
+            <rect x="340" y="120" width="80" height="120" fill="url(#era4)" rx="15" />
+            <text x="380" y="155" font-family="Arial" font-size="12" fill="white" text-anchor="middle" font-weight="bold">Transformers</text>
+            <text x="380" y="170" font-family="Arial" font-size="11" fill="white" text-anchor="middle">2017+</text>
+            <text x="380" y="185" font-family="Arial" font-size="10" fill="white" text-anchor="middle">👀 Attention</text>
+            <text x="380" y="198" font-family="Arial" font-size="10" fill="white" text-anchor="middle">Mechanism</text>
+            <text x="380" y="211" font-family="Arial" font-size="10" fill="white" text-anchor="middle">Translation</text>
+            <text x="380" y="224" font-family="Arial" font-size="10" fill="white" text-anchor="middle">Language</text>
+            
+            <rect x="440" y="80" width="80" height="160" fill="url(#era5)" rx="15" />
+            <text x="480" y="125" font-family="Arial" font-size="12" fill="white" text-anchor="middle" font-weight="bold">Large LMs</text>
+            <text x="480" y="140" font-family="Arial" font-size="11" fill="white" text-anchor="middle">2019+</text>
+            <text x="480" y="155" font-family="Arial" font-size="10" fill="white" text-anchor="middle">🤖 ChatGPT</text>
+            <text x="480" y="168" font-family="Arial" font-size="10" fill="white" text-anchor="middle">GPT-4</text>
+            <text x="480" y="181" font-family="Arial" font-size="10" fill="white" text-anchor="middle">Conversations</text>
+            <text x="480" y="194" font-family="Arial" font-size="10" fill="white" text-anchor="middle">Creativity</text>
+            <text x="480" y="207" font-family="Arial" font-size="10" fill="white" text-anchor="middle">Reasoning</text>
+            <text x="480" y="220" font-family="Arial" font-size="10" fill="white" text-anchor="middle">Multimodal</text>
+            
+            <!-- Progress arrows -->
+            <g stroke="#34495e" stroke-width="3" fill="#34495e">
+              <path d="M 120 200 L 140 195 L 140 205 Z" />
+              <path d="M 220 200 L 240 195 L 240 205 Z" />
+              <path d="M 320 190 L 340 185 L 340 195 Z" />
+              <path d="M 420 180 L 440 175 L 440 185 Z" />
+            </g>
+            
+            <!-- Title -->
+            <text x="300" y="30" font-family="Arial" font-size="24" text-anchor="middle" font-weight="bold" fill="#2c3e50">AI Evolution Timeline</text>
+            <text x="300" y="55" font-family="Arial" font-size="16" text-anchor="middle" fill="#7f8c8d">Each Era Built on the Previous One!</text>
+          </svg>
+        </div>
+
+        <div class="step-by-step">
+          <div class="step">
+            <strong>Basic Neural Networks (1980s-90s):</strong> Could recognize simple patterns like handwritten digits or basic shapes
+          </div>
+          <div class="step">
+            <strong>Convolutional Neural Networks (1990s-2000s):</strong> Learned to understand images by looking at small patches first, then combining them
+          </div>
+          <div class="step">
+            <strong>Recurrent Networks (2000s-2010s):</strong> Gained memory! Could understand sequences like sentences or time-series data
+          </div>
+          <div class="step">
+            <strong>Transformers (2017+):</strong> Introduced "attention" - could focus on important parts and process everything in parallel
+          </div>
+          <div class="step">
+            <strong>Large Language Models (2019+):</strong> Scaled up massively with billions of parameters, leading to conversational AI
+          </div>
+        </div>
+
+        <div class="insight-box">
+          <h4>🤯 The Scale Explosion!</h4>
+          <p><strong>1990s Neural Network:</strong> ~1,000 parameters</p>
+          <p><strong>2010s Deep Network:</strong> ~1,000,000 parameters</p>
+          <p><strong>GPT-3 (2020):</strong> ~175,000,000,000 parameters</p>
+          <p><strong>GPT-4 (2023):</strong> Estimated >1,000,000,000,000 parameters!</p>
+          <p style="margin-top: 1rem; font-style: italic;">That's like going from a bicycle to a space shuttle! 🚲 → 🚀</p>
+        </div>
+
+        <div class="interactive-demo">
+          <h4>🎮 Evolution Comparison Demo</h4>
+          <p>See how AI capabilities evolved:</p>
+          <div id="evolutionDemo" style="background: white; padding: 2rem; border-radius: 15px; margin-top: 1rem;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
+              <div style="border: 2px solid #3498db; border-radius: 10px; padding: 1rem; text-align: center;">
+                <h5 style="color: #3498db; margin-bottom: 0.5rem;">1990s AI</h5>
+                <p style="font-size: 0.9rem;">✓ Recognize handwritten numbers<br/>✗ Can't understand context<br/>✗ No memory of previous inputs</p>
+              </div>
+              <div style="border: 2px solid #e74c3c; border-radius: 10px; padding: 1rem; text-align: center;">
+                <h5 style="color: #e74c3c; margin-bottom: 0.5rem;">2000s AI</h5>
+                <p style="font-size: 0.9rem;">✓ Recognize complex images<br/>✓ Detect faces in photos<br/>✗ Still can't understand language well</p>
+              </div>
+              <div style="border: 2px solid #f39c12; border-radius: 10px; padding: 1rem; text-align: center;">
+                <h5 style="color: #f39c12; margin-bottom: 0.5rem;">2010s AI</h5>
+                <p style="font-size: 0.9rem;">✓ Understand sentences<br/>✓ Remember context<br/>✓ Basic translation</p>
+              </div>
+              <div style="border: 2px solid #9b59b6; border-radius: 10px; padding: 1rem; text-align: center;">
+                <h5 style="color: #9b59b6; margin-bottom: 0.5rem;">2020s AI</h5>
+                <p style="font-size: 0.9rem;">✓ Human-like conversations<br/>✓ Creative writing<br/>✓ Code generation<br/>✓ Image creation</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="math-visual">
+          <h4>🔥 The Transformer Revolution</h4>
+          <p>The biggest breakthrough was <strong>"Attention"</strong> - the ability to focus on relevant parts!</p>
+          <div style="background: white; padding: 1rem; border-radius: 10px; margin: 1rem 0; color: #2c3e50;">
+            <p><strong>Example sentence:</strong> "The cat sat on the mat because it was comfortable."</p>
+            <p style="margin-top: 0.5rem;"><strong>Old AI:</strong> Processes word by word, forgets "cat" by the time it reads "it"</p>
+            <p><strong>Transformer:</strong> Instantly connects "it" back to "cat" using attention! 🎯</p>
+          </div>
+        </div>
+
+        <div class="example-box">
+          <h4>🎪 Real-World Impact Timeline</h4>
+          <p><strong>2012:</strong> AI beats humans at image recognition</p>
+          <p><strong>2016:</strong> AI beats world champion at Go (strategic board game)</p>
+          <p><strong>2018:</strong> AI starts writing coherent paragraphs</p>
+          <p><strong>2020:</strong> AI writes entire articles indistinguishable from human writing</p>
+          <p><strong>2022:</strong> AI creates stunning artwork and has natural conversations</p>
+          <p><strong>2023+:</strong> AI assists with complex reasoning, coding, and multimodal tasks</p>
+        </div>
+
+        <div class="insight-box">
+          <h4>🔗 The Common Thread</h4>
+          <p><strong>Here's the amazing part:</strong> Every breakthrough still uses our foundational concepts!</p>
+          <ul style="margin-top: 0.5rem;">
+            <li>🧮 <strong>Linear combinations</strong> (like linear regression)</li>
+            <li>🌊 <strong>Sigmoid functions</strong> (like logistic regression)</li>
+            <li>🧠 <strong>Connected neurons</strong> (like neural networks)</li>
+          </ul>
+          <p style="margin-top: 1rem;"><strong>Modern AI is just these simple ideas scaled up massively!</strong></p>
+        </div>
+
+        <div class="big-idea">
+          <h3>🌟 The Incredible Journey</h3>
+          <p>From recognizing handwritten digits to having philosophical conversations - all built on the same mathematical foundations we've learned today. The future of AI will continue building on these core concepts!</p>
+        </div>
+      `
+    },
+    {
+      id: 'modern-magic',
+      title: '🎪 Modern AI: The Magic Revealed!',
+      content: `
+        <div class="example-box">
+          <h4>🤖 Demystifying Modern AI</h4>
+          <p>Today's AI systems like ChatGPT, DALL-E, and others seem almost magical, but they're built on the same principles we've explored! Let's peek behind the curtain and see how the magic really works.</p>
+        </div>
+
+        <div class="diagram">
+          <svg width="550" height="400" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="modernBrain" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#e91e63;stop-opacity:1" />
+                <stop offset="50%" style="stop-color:#9c27b0;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#673ab7;stop-opacity:1" />
+              </linearGradient>
+              <linearGradient id="dataStream" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#2196f3;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#1565c0;stop-opacity:1" />
+              </linearGradient>
+              <linearGradient id="outputMagic" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#4caf50;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#2e7d32;stop-opacity:1" />
+              </linearGradient>
+              <filter id="pulse">
+                <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+                <feMerge> 
+                  <feMergeNode in="coloredBlur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+            
+            <!-- Central AI Brain -->
+            <ellipse cx="275" cy="200" rx="140" ry="100" fill="url(#modernBrain)" filter="url(#pulse)" />
+            <text x="275" y="185" font-family="Arial" font-size="18" fill="white" text-anchor="middle" font-weight="bold">MODERN AI SYSTEM</text>
+            <text x="275" y="205" font-family="Arial" font-size="14" fill="white" text-anchor="middle">175+ Billion Parameters</text>
+            <text x="275" y="225" font-family="Arial" font-size="12" fill="white" text-anchor="middle">🧠🧠🧠🧠🧠🧠🧠</text>
+            
+            <!-- Input Sources -->
+            <rect x="30" y="50" width="120" height="50" fill="url(#dataStream)" rx="15" />
+            <text x="90" y="70" font-family="Arial" font-size="12" fill="white" text-anchor="middle" font-weight="bold">📚 Books & Articles</text>
+            <text x="90" y="85" font-family="Arial" font-size="10" fill="white" text-anchor="middle">Millions of texts</text>
+            
+            <rect x="30" y="120" width="120" height="50" fill="url(#dataStream)" rx="15" />
+            <text x="90" y="140" font-family="Arial" font-size="12" fill="white" text-anchor="middle" font-weight="bold">🌐 Web Content</text>
+            <text x="90" y="155" font-family="Arial" font-size="10" fill="white" text-anchor="middle">Websites & forums</text>
+            
+            <rect x="30" y="190" width="120" height="50" fill="url(#dataStream)" rx="15" />
+            <text x="90" y="210" font-family="Arial" font-size="12" fill="white" text-anchor="middle" font-weight="bold">💬 Conversations</text>
+            <text x="90" y="225" font-family="Arial" font-size="10" fill="white" text-anchor="middle">Human dialogues</text>
+            
+            <rect x="30" y="260" width="120" height="50" fill="url(#dataStream)" rx="15" />
+            <text x="90" y="280" font-family="Arial" font-size="12" fill="white" text-anchor="middle" font-weight="bold">🖼️ Images & Media</text>
+            <text x="90" y="295" font-family="Arial" font-size="10" fill="white" text-anchor="middle">Visual content</text>
+            
+            <rect x="30" y="330" width="120" height="50" fill="url(#dataStream)" rx="15" />
+            <text x="90" y="350" font-family="Arial" font-size="12" fill="white" text-anchor="middle" font-weight="bold">💻 Code Repositories</text>
+            <text x="90" y="365" font-family="Arial" font-size="10" fill="white" text-anchor="middle">Programming examples</text>
+            
+            <!-- Output Capabilities -->
+            <rect x="400" y="50" width="120" height="50" fill="url(#outputMagic)" rx="15" />
+            <text x="460" y="70" font-family="Arial" font-size="12" fill="white" text-anchor="middle" font-weight="bold">✍️ Creative Writing</text>
+            <text x="460" y="85" font-family="Arial" font-size="10" fill="white" text-anchor="middle">Stories, poems, scripts</text>
+            
+            <rect x="400" y="120" width="120" height="50" fill="url(#outputMagic)" rx="15" />
+            <text x="460" y="140" font-family="Arial" font-size="12" fill="white" text-anchor="middle" font-weight="bold">🧮 Problem Solving</text>
+            <text x="460" y="155" font-family="Arial" font-size="10" fill="white" text-anchor="middle">Math, logic, analysis</text>
+            
+            <rect x="400" y="190" width="120" height="50" fill="url(#outputMagic)" rx="15" />
+            <text x="460" y="210" font-family="Arial" font-size="12" fill="white" text-anchor="middle" font-weight="bold">💬 Conversation</text>
+            <text x="460" y="225" font-family="Arial" font-size="10" fill="white" text-anchor="middle">Natural dialogue</text>
+            
+            <rect x="400" y="260" width="120" height="50" fill="url(#outputMagic)" rx="15" />
+            <text x="460" y="280" font-family="Arial" font-size="12" fill="white" text-anchor="middle" font-weight="bold">🎨 Art Generation</text>
+            <text x="460" y="295" font-family="Arial" font-size="10" fill="white" text-anchor="middle">Images, designs</text>
+            
+            <rect x="400" y="330" width="120" height="50" fill="url(#outputMagic)" rx="15" />
+            <text x="460" y="350" font-family="Arial" font-size="12" fill="white" text-anchor="middle" font-weight="bold">💻 Code Generation</text>
+            <text x="460" y="365" font-family="Arial" font-size="10" fill="white" text-anchor="middle">Programming assistance</text>
+            
+            <!-- Connection arrows -->
+            <g stroke="#7f8c8d" stroke-width="3" opacity="0.8">
+              <!-- Input arrows -->
+              <path d="M 150 75 L 180 150" marker-end="url(#arrowhead3)" />
+              <path d="M 150 145 L 180 170" marker-end="url(#arrowhead3)" />
+              <path d="M 150 215 L 180 200" marker-end="url(#arrowhead3)" />
+              <path d="M 150 285 L 180 230" marker-end="url(#arrowhead3)" />
+              <path d="M 150 355 L 180 250" marker-end="url(#arrowhead3)" />
+              
+              <!-- Output arrows -->
+              <path d="M 370 150 L 400 75" marker-end="url(#arrowhead3)" />
+              <path d="M 370 170 L 400 145" marker-end="url(#arrowhead3)" />
+              <path d="M 370 200 L 400 215" marker-end="url(#arrowhead3)" />
+              <path d="M 370 230 L 400 285" marker-end="url(#arrowhead3)" />
+              <path d="M 370 250 L 400 355" marker-end="url(#arrowhead3)" />
+            </g>
+            
+            <defs>
+              <marker id="arrowhead3" markerWidth="10" markerHeight="7" refX="8" refY="3.5" orient="auto">
+                <polygon points="0 0, 10 3.5, 0 7" fill="#7f8c8d" />
+              </marker>
+            </defs>
+            
+            <text x="275" y="30" font-family="Arial" font-size="20" text-anchor="middle" font-weight="bold" fill="#2c3e50">Modern AI Architecture</text>
+          </svg>
+        </div>
+
+        <div class="math-visual">
+          <h4>🔥 The Attention Superpower</h4>
+          <p>The biggest breakthrough was learning to <strong>"pay attention"</strong> to relevant information!</p>
+          <div style="background: white; padding: 1.5rem; border-radius: 10px; margin: 1rem 0; color: #2c3e50;">
+            <p><strong>Human brain:</strong> When you hear "The ball is red", you automatically connect "ball" with "red"</p>
+            <p style="margin-top: 0.5rem;"><strong>Modern AI:</strong> Does the same thing with EVERY word in EVERY sentence simultaneously!</p>
+            <div style="margin-top: 1rem; padding: 1rem; background: #f8f9fa; border-radius: 8px;">
+              <p style="font-weight: bold;">"The cat that lived next door was very friendly"</p>
+              <p style="font-size: 0.9rem; color: #6c757d;">AI connects: cat ↔ lived, cat ↔ friendly, door ↔ next, etc.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="interactive-demo">
+          <h4>🎮 Scale Comparison</h4>
+          <p>See how modern AI compares to earlier systems:</p>
+          <div class="demo-controls">
+            <label>AI Era: </label>
+            <input type="range" class="demo-slider" id="eraSlider" min="1" max="4" step="1" value="1">
+            <span id="eraDisplay">1990s AI</span>
+          </div>
+          <div id="scaleDemo" style="background: white; padding: 2rem; border-radius: 15px; margin-top: 1rem;">
+            <div style="text-align: center;">
+              <div id="scaleVisualization" style="margin: 1rem 0;">
+                <div style="display: inline-block; width: 20px; height: 20px; background: #3498db; margin: 2px; border-radius: 3px;"></div>
+                <p style="margin-top: 1rem;"><span id="parameterCount">~1,000</span> parameters</p>
+                <p id="capabilityText">Can recognize simple patterns</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="insight-box">
+          <h4>🎓 How Modern AI Learns</h4>
+          <p><strong>Step 1:</strong> Pre-training - Read millions of books and websites to learn language patterns</p>
+          <p><strong>Step 2:</strong> Fine-tuning - Learn from human feedback about what makes good responses</p>
+          <p><strong>Step 3:</strong> Reinforcement Learning - Practice conversations and get scored by humans</p>
+          <p style="margin-top: 1rem;"><strong>Result:</strong> AI that can chat naturally while being helpful and honest!</p>
+        </div>
+
+        <div class="example-box">
+          <h4>🧠 The Same Building Blocks!</h4>
+          <p>Even with all this complexity, modern AI still uses:</p>
+          <ul style="margin-top: 0.5rem;">
+            <li>🔢 <strong>Matrix multiplication</strong> (like linear regression)</li>
+            <li>🌊 <strong>Activation functions</strong> (like sigmoid curves)</li>
+            <li>🔗 <strong>Neural networks</strong> (connected decision makers)</li>
+            <li>➕ <strong>Plus:</strong> Attention mechanisms, massive scale, and clever training</li>
+          </ul>
+          <p style="margin-top: 1rem; font-weight: bold;">The foundation is still the same math we learned!</p>
+        </div>
+
+        <div class="step-by-step">
+          <div class="step">
+            <strong>Tokenization:</strong> Break text into pieces (words, subwords, or characters)
+          </div>
+          <div class="step">
+            <strong>Embedding:</strong> Convert each piece into numbers the AI can process
+          </div>
+          <div class="step">
+            <strong>Attention Layers:</strong> Let every piece "talk to" every other piece
+          </div>
+          <div class="step">
+            <strong>Feed-Forward:</strong> Process the information through neural network layers
+          </div>
+          <div class="step">
+            <strong>Output:</strong> Generate the next most likely word or action
+          </div>
+        </div>
+
+        <div class="big-idea">
+          <h3>🌟 The Beautiful Truth</h3>
+          <p>Modern AI seems magical, but it's "just" an incredibly sophisticated version of the simple concepts we started with. Millions of tiny sigmoid curves, working together, creating something that can understand and generate human language!</p>
+        </div>
+      `
+    },
+    {
+      id: 'quiz',
+      title: '🎯 Test Your Understanding!',
+      content: `
+        <div style="text-align: center; margin-bottom: 3rem;">
+          <h3 style="color: #1976d2; margin-bottom: 1rem;">Let's See What You've Learned! 🧠</h3>
+          <p style="font-size: 1.2rem;">Click "Show Answer" to reveal detailed explanations!</p>
+        </div>
+
+        <div class="quiz-question">
+          <h3>1. 🎯 What is the main purpose of Linear Regression?</h3>
+          <p>A) Make yes/no decisions<br/>
+          B) Find the best line that fits through data points<br/>
+          C) Create neural networks<br/>
+          D) Power conversational AI</p>
+          <button class="btn-answer" onclick="toggleAnswer(0)">Show Answer</button>
+          <div class="answer" id="answer0">
+            <strong>B) Find the best line that fits through data points</strong> ✅<br/>
+            Linear regression is like playing connect-the-dots with data! It finds the line that best represents the relationship between variables. This is the foundation for understanding patterns in data - everything from "study time vs. test scores" to "temperature vs. ice cream sales." 📈
+          </div>
+        </div>
+
+        <div class="quiz-question">
+          <h3>2. 🤔 How does Logistic Regression differ from Linear Regression?</h3>
+          <p>Explain why we use an S-shaped curve instead of a straight line.</p>
+          <button class="btn-answer" onclick="toggleAnswer(1)">Show Answer</button>
+          <div class="answer" id="answer1">
+            <strong>Perfect question!</strong> 🌊<br/>
+            Linear regression gives us any number (could be -1000 or +1000), but for decisions we need probabilities between 0% and 100%. The S-shaped sigmoid curve squashes our straight line into this range! It smoothly transitions from "definitely no" (0%) through "uncertain" (50%) to "definitely yes" (100%). This lets computers express confidence levels, just like humans do! 🎯
+          </div>
+        </div>
+
+        <div class="quiz-question">
+          <h3>3. 🧠 How do Neural Networks make decisions?</h3>
+          <p>Describe how multiple neurons work together to solve problems.</p>
+          <button class="btn-answer" onclick="toggleAnswer(2)">Show Answer</button>
+          <div class="answer" id="answer2">
+            <strong>Excellent thinking!</strong> 🧠✨<br/>
+            Neural networks are like committees of experts! Each hidden neuron is a specialist that looks for specific patterns (like "pointy ears" or "whiskers"). They all vote with different confidence levels, and the final decision combines all these votes. It's similar to how your brain works - some neurons detect edges, others detect colors, and together they recognize "That's a cat!" The magic is that these neurons learn what to look for automatically during training! 🐱
+          </div>
+        </div>
+
+        <div class="quiz-question">
+          <h3>4. 🚀 What enabled the jump from basic AI to modern conversational AI?</h3>
+          <p>What were the key breakthroughs that led to systems like ChatGPT?</p>
+          <button class="btn-answer" onclick="toggleAnswer(3)">Show Answer</button>
+          <div class="answer" id="answer3">
+            <strong>Great analysis!</strong> 🌟<br/>
+            Three major breakthroughs: <strong>1) Scale</strong> - going from thousands to billions of parameters, <strong>2) Attention mechanisms</strong> - letting AI focus on relevant parts of text (like connecting "it" back to "cat" in a sentence), and <strong>3) Training on diverse data</strong> - learning from millions of books, websites, and conversations. But the foundation is still the same sigmoid functions and neural networks we learned about! 🤖
+          </div>
+        </div>
+
+        <div class="quiz-question">
+          <h3>5. 🎪 Real-World Application Challenge!</h3>
+          <p>If you wanted to build an AI system to detect spam emails, which concepts would you combine and how?</p>
+          <button class="btn-answer" onclick="toggleAnswer(4)">Show Answer</button>
+          <div class="answer" id="answer4">
+            <strong>Brilliant application!</strong> 📧<br/>
+            You'd use: <strong>1) Feature extraction</strong> (word frequency, sender reputation, suspicious links), <strong>2) Neural networks</strong> with hidden layers to detect complex patterns, <strong>3) Logistic regression</strong> in the output layer to give a spam probability (like 85% spam), and <strong>4) A decision threshold</strong> (maybe 70%) to classify emails. The hidden neurons might learn to detect patterns like "urgent money offers" or "too many exclamation marks!" It's the same building blocks applied to a practical problem! 🛡️
+          </div>
+        </div>
+
+        <div class="quiz-question">
+          <h3>6. 🌟 The Deep Understanding Question!</h3>
+          <p>Why is it important to understand that modern AI is built on simple mathematical concepts?</p>
+          <button class="btn-answer" onclick="toggleAnswer(5)">Show Answer</button>
+          <div class="answer" id="answer5">
+            <strong>You're thinking like a true AI scientist!</strong> 🎓<br/>
+            Understanding the foundations helps you: <strong>1) Demystify AI</strong> - it's not magic, it's sophisticated math, <strong>2) Better use AI tools</strong> - knowing the limitations and strengths, <strong>3) Participate in AI discussions</strong> - understanding bias, capabilities, and risks, <strong>4) Innovate</strong> - the next breakthrough might come from combining these basics in new ways, and <strong>5) Stay curious</strong> - complex systems become approachable when you understand the building blocks! 🔬✨
+          </div>
+        </div>
+
+        <div class="quiz-question">
+          <h3>7. 🎮 Bonus Challenge: Future Prediction!</h3>
+          <p>Based on what you've learned about AI evolution, what do you think might be the next major breakthrough?</p>
+          <button class="btn-answer" onclick="toggleAnswer(6)">Show Answer</button>
+          <div class="answer" id="answer6">
+            <strong>Fascinating speculation!</strong> 🔮<br/>
+            Some possibilities: <strong>1) Better reasoning</strong> - AI that can think through complex problems step-by-step, <strong>2) Multimodal integration</strong> - seamlessly combining text, images, audio, and video, <strong>3) Efficiency breakthroughs</strong> - achieving current performance with much less computation, <strong>4) Personalization</strong> - AI that adapts to individual learning styles and needs, or <strong>5) Scientific discovery</strong> - AI that can propose and test new theories. The pattern suggests the next leap will still build on our foundational concepts! 🚀
+          </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 3rem; padding: 2rem; background: linear-gradient(135deg, #4CAF50, #45a049); border-radius: 20px; color: white;">
+          <h3>🎉 Congratulations!</h3>
+          <p style="font-size: 1.3rem; margin: 1rem 0;">You've completed your journey from simple math to understanding modern AI!</p>
+          <div style="margin: 2rem 0; padding: 1.5rem; background: rgba(255,255,255,0.2); border-radius: 15px;">
+            <h4>🧠 What You Now Understand:</h4>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem; text-align: left;">
+              <div>✅ Linear Regression<br/>✅ Logistic Regression<br/>✅ Neural Networks</div>
+              <div>✅ AI Evolution<br/>✅ Modern AI Systems<br/>✅ Real-world Applications</div>
+            </div>
+          </div>
+          <p style="font-size: 1.1rem;">You now have the foundation to understand how AI works, make informed decisions about AI tools, and maybe even contribute to the next breakthrough! The future of AI is being written by curious minds just like yours. 🌟</p>
+          <div style="margin-top: 2rem; font-size: 1.8rem;">
+            🧮 + 🧠 + 🚀 = Future AI Innovator! 
+          </div>
+        </div>
+      `
+    }
+  ];
+
+  let currentIndex = 0;
+
+  function updateProgress() {
+    const progress = ((currentIndex + 1) / topics.length) * 100;
+    document.getElementById('progressFill').style.width = progress + '%';
+  }
+
+  function updateIndicators() {
+    const container = document.getElementById('topicIndicator');
+    container.innerHTML = '';
+    
+    topics.forEach((_, index) => {
+      const dot = document.createElement('div');
+      dot.className = 'indicator-dot';
+      if (index === currentIndex) dot.classList.add('active');
+      dot.onclick = () => navigateToTopic(index);
+      dot.title = topics[index].title;
+      container.appendChild(dot);
+    });
+  }
+
+  function navigateToTopic(index) {
+    currentIndex = index;
+    renderTopic(currentIndex);
+    updateProgress();
+    updateIndicators();
+  }
+
+  function renderTopic(index) {
+    const container = document.getElementById('content');
+    container.innerHTML = `
+      <h2 class="topic-title">${topics[index].title}</h2>
+      ${topics[index].content}
+    `;
+
+    // Trigger animations
+    container.style.animation = 'none';
+    container.offsetHeight; // Trigger reflow
+    container.style.animation = 'slideIn 0.6s ease-out';
+
+    document.getElementById('prevBtn').disabled = index === 0;
+    document.getElementById('nextBtn').disabled = index === topics.length - 1;
+    
+    updateProgress();
+    updateIndicators();
+
+    // Initialize interactive elements for specific topics
+    if (index === 1) { // Linear regression demo
+      initializeLinearDemo();
+    } else if (index === 2) { // Logistic regression demo
+      initializeLogisticDemo();
+    } else if (index === 3) { // Neural network demo  
+      initializeNeuralDemo();
+    } else if (index === 4) { // Evolution demo
+      initializeEvolutionDemo();
+    } else if (index === 5) { // Modern AI demo
+      initializeModernDemo();
+    }
+  }
+
+  function initializeLinearDemo() {
+    const canvas = document.getElementById('linearCanvas');
+    const slider = document.getElementById('slopeSlider');
+    const valueDisplay = document.getElementById('slopeValue');
+    
+    if (!canvas || !slider) return;
+    
+    const ctx = canvas.getContext('2d');
+    const dataPoints = [
+      {x: 50, y: 250}, {x: 100, y: 220}, {x: 150, y: 190}, 
+      {x: 200, y: 160}, {x: 250, y: 130}, {x: 300, y: 100}, {x: 350, y: 80}
+    ];
+    
+    function drawDemo() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      // Draw grid
+      ctx.strokeStyle = '#f0f0f0';
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 400; i += 50) {
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i, 300);
+        ctx.stroke();
+      }
+      for (let i = 0; i <= 300; i += 50) {
+        ctx.beginPath();
+        ctx.moveTo(0, i);
+        ctx.lineTo(400, i);
+        ctx.stroke();
+      }
+      
+      // Draw data points
+      ctx.fillStyle = '#3498db';
+      dataPoints.forEach(point => {
+        ctx.beginPath();
+        ctx.arc(point.x, point.y, 6, 0, 2 * Math.PI);
+        ctx.fill();
+      });
+      
+      // Draw line with current slope
+      const slope = parseFloat(slider.value);
+      const intercept = 280;
+      ctx.strokeStyle = '#e74c3c';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(0, intercept);
+      ctx.lineTo(400, intercept + slope * 400);
+      ctx.stroke();
+      
+      valueDisplay.textContent = slope;
+    }
+    
+    slider.addEventListener('input', drawDemo);
+    drawDemo();
+  }
+
+  function initializeLogisticDemo() {
+    const thresholdSlider = document.getElementById('thresholdSlider');
+    const thresholdValue = document.getElementById('thresholdValue');
+    const displays = document.querySelectorAll('#thresholdDisplay, #thresholdDisplay2');
+    
+    if (!thresholdSlider) return;
+    
+    thresholdSlider.addEventListener('input', function() {
+      const threshold = parseFloat(this.value);
+      const percentage = Math.round(threshold * 100);
+      thresholdValue.textContent = percentage + '%';
+      displays.forEach(display => {
+        if (display) display.textContent = percentage + '%';
+      });
+    });
+  }
+
+  function initializeNeuralDemo() {
+    // Auto-update voting demo every 3 seconds
+    if (document.getElementById('vote1')) {
+      setInterval(randomizeVotes, 3000);
+    }
+  }
+
+  function randomizeVotes() {
+    const votes = ['vote1', 'vote2', 'vote3', 'vote4'];
+    const voteElements = votes.map(id => document.getElementById(id));
+    const finalVoteElement = document.getElementById('finalVote');
+    
+    if (!voteElements[0]) return;
+    
+    let total = 0;
+    const newVotes = [];
+    
+    voteElements.forEach((element, index) => {
+      if (element) {
+        const vote = Math.floor(Math.random() * 40) + 60; // 60-99%
+        newVotes.push(vote);
+        total += vote;
+        element.textContent = vote + '%';
+        element.style.color = ['#e74c3c', '#f39c12', '#9b59b6', '#1abc9c'][index];
+      }
+    });
+    
+    const average = Math.floor(total / 4);
+    if (finalVoteElement) {
+      finalVoteElement.textContent = average + '% Cat!';
+    }
+  }
+
+  function initializeEvolutionDemo() {
+    // Evolution demo is static, no initialization needed
+  }
+
+  function initializeModernDemo() {
+    const eraSlider = document.getElementById('eraSlider');
+    const eraDisplay = document.getElementById('eraDisplay');
+    const parameterCount = document.getElementById('parameterCount');
+    const capabilityText = document.getElementById('capabilityText');
+    const scaleVisualization = document.getElementById('scaleVisualization');
+    
+    if (!eraSlider) return;
+    
+    const eras = [
+      {
+        name: "1990s AI",
+        parameters: "~1,000",
+        capability: "Can recognize simple patterns like handwritten digits",
+        boxes: 1
+      },
+      {
+        name: "2000s AI", 
+        parameters: "~100,000",
+        capability: "Can recognize complex images and detect objects",
+        boxes: 5
+      },
+      {
+        name: "2010s AI",
+        parameters: "~10,000,000", 
+        capability: "Can understand sentences and translate languages",
+        boxes: 25
+      },
+      {
+        name: "2020s AI",
+        parameters: "~175,000,000,000",
+        capability: "Can have conversations, write code, create art, and reason about complex topics",
+        boxes: 100
+      }
+    ];
+    
+    function updateScaleDemo() {
+      const eraIndex = parseInt(eraSlider.value) - 1;
+      const era = eras[eraIndex];
+      
+      eraDisplay.textContent = era.name;
+      parameterCount.textContent = era.parameters;
+      capabilityText.textContent = era.capability;
+      
+      // Update visualization
+      let boxHtml = '';
+      const maxBoxes = Math.min(era.boxes, 100); // Cap at 100 for display
+      for (let i = 0; i < maxBoxes; i++) {
+        const colors = ['#3498db', '#e74c3c', '#f39c12', '#9b59b6'];
+        const color = colors[eraIndex];
+        boxHtml += `<div style="display: inline-block; width: ${eraIndex === 3 ? '2px' : '4px'}; height: ${eraIndex === 3 ? '2px' : '4px'}; background: ${color}; margin: 1px; border-radius: 1px;"></div>`;
+        
+        // Add line breaks for better layout
+        if ((i + 1) % (eraIndex === 3 ? 50 : 20) === 0) {
+          boxHtml += '<br/>';
+        }
+      }
+      
+      if (era.boxes > 100) {
+        boxHtml += '<br/><small style="color: #7f8c8d;">...and billions more!</small>';
+      }
+      
+      scaleVisualization.innerHTML = boxHtml + `<p style="margin-top: 1rem;"><span id="parameterCount">${era.parameters}</span> parameters</p><p id="capabilityText">${era.capability}</p>`;
+    }
+    
+    eraSlider.addEventListener('input', updateScaleDemo);
+    updateScaleDemo();
+  }
+
+  function toggleAnswer(num) {
+    const el = document.getElementById(`answer${num}`);
+    if (el) {
+      el.classList.toggle('show');
+    }
+  }
+
+  // Event listeners
+  document.getElementById('prevBtn').addEventListener('click', () => {
+    if (currentIndex > 0) {
+      navigateToTopic(currentIndex - 1);
+    }
+  });
+
+  document.getElementById('nextBtn').addEventListener('click', () => {
+    if (currentIndex < topics.length - 1) {
+      navigateToTopic(currentIndex + 1);
+    }
+  });
+
+  document.getElementById('quizBtn').addEventListener('click', () => {
+    const quizIndex = topics.findIndex(t => t.id === 'quiz');
+    navigateToTopic(quizIndex);
+  });
+
+  // Keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft' && currentIndex > 0) {
+      navigateToTopic(currentIndex - 1);
+    } else if (e.key === 'ArrowRight' && currentIndex < topics.length - 1) {
+      navigateToTopic(currentIndex + 1);
+    } else if (e.key === 'Escape') {
+      // Go to quiz
+      const quizIndex = topics.findIndex(t => t.id === 'quiz');
+      navigateToTopic(quizIndex);
+    }
+  });
+
+  // Add some visual flair
+  document.addEventListener('DOMContentLoaded', () => {
+    // Add pulse effect to progress bar
+    const progressFill = document.getElementById('progressFill');
+    if (progressFill) {
+      progressFill.classList.add('pulse');
+    }
+    
+    // Initialize first topic
+    renderTopic(currentIndex);
+    
+    // Add smooth scroll behavior
+    document.documentElement.style.scrollBehavior = 'smooth';
+  });
+
+  // Make toggleAnswer globally available
+  window.toggleAnswer = toggleAnswer;
+  window.randomizeVotes = randomizeVotes;
+
+</script>
+
+</body>
+</html>
